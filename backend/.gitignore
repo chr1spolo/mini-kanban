@@ -1,0 +1,14 @@
+#ignoring node modules
+node_modules/
+#ignoring log files
+*.log
+#ignoring environment variable files
+.env
+.env.local
+.env.development.local
+
+
+#ignoring generated prisma client
+/src/generated/prisma
+#ignoring database files
+/prisma/dev.db
