@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import config from "./config/main.js";
+import errorHandler from "./middlewares/errorHandler.js";
+import tasksRoutes from "./routes/tasks.routes.js";
 
 const app = express();
 
@@ -9,13 +11,14 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.get("/", (req, res) => {
-  res.send("Welcome to the Mini Kanban Backend!");
-});
+app.use("/api/tasks", tasksRoutes);
+
+// Error Handling Middleware
+app.use(errorHandler);
 
 // not found route handler
 app.use((_req, res) => {
-  res.status(404).json({ status: false, message: "Route not found" });
+  res.status(404).json({ error: "Route not found", status: false });
 });
 
 app.listen(config.port, () => {
