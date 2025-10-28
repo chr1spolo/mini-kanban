@@ -1,1 +1,29 @@
-<p>kanban-column works!</p>
+<div class="column">
+  <div class="column-header">
+    <h2>{{ title }}</h2>
+    <span class="count">{{ tasks.length }}</span>
+  </div>
+
+  <div
+    class="tasks-container"
+    cdkDropList
+    [cdkDropListData]="tasks"
+    [cdkDropListConnectedTo]="connectedLists"
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    @for (task of tasks; track task.id) {
+    <div cdkDrag>
+      <app-task-card
+        [task]="task"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+      >
+      </app-task-card>
+    </div>
+    } @if (tasks.length === 0) {
+    <div class="empty-state">
+      <p>No hay tareas</p>
+    </div>
+    }
+  </div>
+</div>
