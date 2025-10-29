@@ -462,9 +462,6 @@ lsof -ti:3000 | xargs kill -9
 
 ## 🧪 Testing (Opcional)
 ```bash
-# Instalar dependencias de testing
-npm install --save-dev jest supertest
-
 # Ejecutar tests
 npm test
 ```

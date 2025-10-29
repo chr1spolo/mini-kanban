@@ -586,9 +586,11 @@ curl http://localhost:3000/api/tasks
 ```bash
 # Tests unitarios
 ng test
+# o puedes usar npx ng test
 
 # Tests con cobertura
 ng test --code-coverage
+# o puedes usar npx ng test --code-coverage
 
 # Ver reporte de cobertura
 open coverage/index.html
@@ -631,7 +633,8 @@ src/app/
 ✅ **XSS Protection**: Angular sanitiza automáticamente  
 ✅ **Guards**: Rutas protegidas  
 ✅ **Token en localStorage**: No ideal pero funcional  
-✅ **HTTPS**: Recomendado en producción  
+✅ **HTTPS**: Recomendado en producción
+
 
 
 ## 📄 Licencia
