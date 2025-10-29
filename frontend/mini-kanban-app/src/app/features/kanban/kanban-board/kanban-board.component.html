@@ -1,10 +1,31 @@
 <mat-toolbar color="primary" class="toolbar">
   <span>📋 MiniKanban</span>
+
+  <!-- user -->
+  <span class="user-info">
+    {{ currentUserEmail }}
+  </span>
   <span class="spacer"></span>
   <button mat-raised-button (click)="openCreateDialog()">
     <mat-icon>add</mat-icon>
     Nueva Tarea
   </button>
+
+  <button mat-icon-button [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item disabled>
+      <mat-icon>person</mat-icon>
+      <span>{{ currentUserName || "Usuario" }}</span>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar Sesión</span>
+    </button>
+  </mat-menu>
 </mat-toolbar>
 
 @if (loading) {

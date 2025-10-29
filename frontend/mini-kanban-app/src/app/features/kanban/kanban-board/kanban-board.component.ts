@@ -6,7 +6,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatMenuModule } from '@angular/material/menu';
 import { HttpResponseBase } from '@angular/common/http';
 
 import { TasksService } from '../../../core/services/tasks.service';
@@ -16,6 +18,9 @@ import {
   TaskFormDialogComponent,
   DialogData,
 } from '../task-form-dialog/task-form-dialog.component';
+
+import { AuthService } from '../../../core/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-kanban-board',
@@ -28,6 +33,8 @@ import {
     MatSnackBarModule,
     MatToolbarModule,
     MatProgressSpinnerModule,
+    MatMenuModule,
+    MatDividerModule,
     KanbanColumnComponent,
   ],
   templateUrl: './kanban-board.component.html',
@@ -40,14 +47,44 @@ export class KanbanBoardComponent {
   inProgressTasks: Task[] = [];
   doneTasks: Task[] = [];
 
+  currentUserEmail: string = '';
+  currentUserName: string | null = null;
+
   constructor(
     private tasksService: TasksService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
+    this.loadUserData(); // ⭐ NUEVO
     this.loadTasks();
+  }
+
+  loadUserData(): void {
+    const user = this.authService.getCurrentUser();
+    if (user) {
+      this.currentUserEmail = user.email;
+      this.currentUserName = user.name;
+    }
+  }
+
+  logout(): void {
+    if (confirm('¿Estás seguro de cerrar sesión?')) {
+      this.authService.logout().subscribe({
+        next: () => {
+          this.showMessage('Sesión cerrada', 'success');
+          this.router.navigate(['/login']);
+        },
+        error: (error) => {
+          console.error('Error al cerrar sesión:', error);
+          // Aunque falle, redirigimos al login
+          this.router.navigate(['/login']);
+        },
+      });
+    }
   }
 
   loadTasks(): void {
