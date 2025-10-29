@@ -50,6 +50,8 @@ export class KanbanBoardComponent {
   currentUserEmail: string = '';
   currentUserName: string | null = null;
 
+  isOnline: boolean = navigator.onLine;
+
   constructor(
     private tasksService: TasksService,
     private dialog: MatDialog,
@@ -59,8 +61,20 @@ export class KanbanBoardComponent {
   ) {}
 
   ngOnInit(): void {
-    this.loadUserData(); // ⭐ NUEVO
+    this.loadUserData();
     this.loadTasks();
+
+
+    window.addEventListener('online', () => {
+      this.isOnline = true;
+      this.showMessage('Conexión restaurada', 'success');
+      this.loadTasks();
+    });
+
+    window.addEventListener('offline', () => {
+      this.isOnline = false;
+      this.showMessage('Sin conexión. Trabajando offline', 'error');
+    });
   }
 
   loadUserData(): void {
@@ -80,7 +94,6 @@ export class KanbanBoardComponent {
         },
         error: (error) => {
           console.error('Error al cerrar sesión:', error);
-          // Aunque falle, redirigimos al login
           this.router.navigate(['/login']);
         },
       });

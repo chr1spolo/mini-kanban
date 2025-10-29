@@ -5,6 +5,11 @@
   <span class="user-info">
     {{ currentUserEmail }}
   </span>
+
+  <span class="spacer"></span>
+  @if (!isOnline) {
+  <span class="offline-badge"> 📴 Offline </span>
+  }
   <span class="spacer"></span>
   <button mat-raised-button (click)="openCreateDialog()">
     <mat-icon>add</mat-icon>
