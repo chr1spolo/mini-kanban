@@ -5,7 +5,7 @@ import {
   deleteTaskService,
 } from "../services/tasks.service.js";
 
-const getAllTasks = async (_req, res, next) => {
+const getAllTasks = async (req, res, next) => {
   try {
     const tasks = await getAllTasksService(req.user.id);
     res.json(tasks);
