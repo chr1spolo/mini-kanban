@@ -8,7 +8,8 @@ const errorHandler = (err, req, res, next) => {
   if (
     err.message.includes("Invalid") ||
     err.message.includes("must be at least") ||
-    err.message.includes("Status must be one of")
+    err.message.includes("Status must be one of") ||
+    err.message.includes("are required")
   ) {
     return res.status(400).json({ error: err.message, status: false });
   }
@@ -17,10 +18,11 @@ const errorHandler = (err, req, res, next) => {
     return res.status(500).json({ error: err.message, status: false });
   }
 
-  console.log(err);
+  if (err.message.includes("Unauthorized")) {
+    return res.status(401).json({ error: err.message, status: false });
+  }
 
   res.status(500).json({ error: "Internal server error", status: false });
 };
-
 
 export default errorHandler;

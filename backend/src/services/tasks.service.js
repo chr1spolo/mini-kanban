@@ -26,28 +26,31 @@ const validateTask = (task) => {
   return true;
 };
 
-const getAllTasksService = async () => {
+const getAllTasksService = async (userId) => {
   try {
-    return await prismaClient.task.findMany();
+    return await prismaClient.task.findMany({
+      where: { userId },
+    });
   } catch (error) {
     throw new Error("Failed to fetch tasks.");
   }
 };
 
-const createTaskService = async (taskData) => {
+const createTaskService = async (taskData, userId) => {
   validateTask(taskData);
   return await prismaClient.task.create({
     data: {
       title: taskData.title,
       description: taskData.description || "",
       status: taskData.status || "todo",
+      userId,
     },
   });
 };
 
-const updateTaskService = async (uuid, taskData) => {
+const updateTaskService = async (uuid, taskData, userId) => {
   const task = await prismaClient.task.findUnique({
-    where: { id: uuid },
+    where: { id: uuid, userId },
   });
 
   if (!task) {
@@ -64,9 +67,9 @@ const updateTaskService = async (uuid, taskData) => {
   });
 };
 
-const deleteTaskService = async (uuid) => {
+const deleteTaskService = async (uuid, userId) => {
   const task = await prismaClient.task.findUnique({
-    where: { id: uuid },
+    where: { id: uuid, userId },
   });
 
   if (!task) {
