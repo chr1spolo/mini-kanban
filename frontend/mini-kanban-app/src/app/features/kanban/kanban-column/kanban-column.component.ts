@@ -14,6 +14,8 @@ import { TaskCardComponent } from '../task-card/task-card.component';
 })
 export class KanbanColumnComponent {
   @Input() title!: string;
+  @Input() listId!: string;
+  
   @Input() tasks: Task[] = [];
   @Input() connectedLists: string[] = [];
 

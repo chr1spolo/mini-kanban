@@ -7,7 +7,7 @@ export interface Task {
   updatedAt?: string;
 }
 
-export type TaskStatus = 'todo' | 'in_progress' | 'done';
+export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
 
 export interface CreateTaskDto {
   title: string;

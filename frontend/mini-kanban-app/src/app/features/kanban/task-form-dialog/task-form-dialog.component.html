@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>
+  {{ data.mode === "create" ? "Nueva Tarea" : "Editar Tarea" }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="taskForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Título</mat-label>
+      <input
+        matInput
+        formControlName="title"
+        placeholder="Ej: Implementar login"
+        required
+      />
+      @if (taskForm.get('title')?.hasError('required') &&
+      taskForm.get('title')?.touched) {
+      <mat-error>El título es obligatorio</mat-error>
+      } @if (taskForm.get('title')?.hasError('minlength')) {
+      <mat-error>Mínimo 3 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        placeholder="Describe la tarea..."
+        rows="4"
+      >
+      </textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="TODO">📋 Pendiente</mat-option>
+        <mat-option value="IN_PROGRESS">⚙️ En progreso</mat-option>
+        <mat-option value="DONE">✅ Completado</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="taskForm.invalid"
+    (click)="onSubmit()"
+  >
+    {{ data.mode === "create" ? "Crear" : "Guardar" }}
+  </button>
+</mat-dialog-actions>

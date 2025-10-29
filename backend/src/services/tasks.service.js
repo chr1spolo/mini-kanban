@@ -36,18 +36,16 @@ const getAllTasksService = async () => {
 
 const createTaskService = async (taskData) => {
   validateTask(taskData);
-  return await prisma.task.create({
+  return await prismaClient.task.create({
     data: {
-      title: data.title,
-      description: data.description || "",
-      status: data.status || "todo",
+      title: taskData.title,
+      description: taskData.description || "",
+      status: taskData.status || "todo",
     },
   });
 };
 
 const updateTaskService = async (uuid, taskData) => {
-  validateTask(taskData);
-
   const task = await prismaClient.task.findUnique({
     where: { id: uuid },
   });

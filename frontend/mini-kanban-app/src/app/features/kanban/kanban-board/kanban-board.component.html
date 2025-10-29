@@ -1,1 +1,53 @@
-<p>kanban-board works!</p>
+<mat-toolbar color="primary" class="toolbar">
+  <span>📋 MiniKanban</span>
+  <span class="spacer"></span>
+  <button mat-raised-button (click)="openCreateDialog()">
+    <mat-icon>add</mat-icon>
+    Nueva Tarea
+  </button>
+</mat-toolbar>
+
+@if (loading) {
+<div class="loading-container">
+  <mat-spinner></mat-spinner>
+  <p>Cargando tareas...</p>
+</div>
+} @else {
+<div class="board-container">
+  <app-kanban-column
+    title="📋 Pendiente"
+    [tasks]="todoTasks"
+    [connectedLists]="['in-progress-list', 'done-list']"
+    cdkDropList
+    listId="todo-list"
+    (taskDropped)="onTaskDropped($event)"
+    (editTask)="openEditDialog($event)"
+    (deleteTask)="deleteTask($event)"
+  >
+  </app-kanban-column>
+
+  <app-kanban-column
+    title="⚙️ En Progreso"
+    [tasks]="inProgressTasks"
+    [connectedLists]="['todo-list', 'done-list']"
+    cdkDropList
+    listId="in-progress-list"
+    (taskDropped)="onTaskDropped($event)"
+    (editTask)="openEditDialog($event)"
+    (deleteTask)="deleteTask($event)"
+  >
+  </app-kanban-column>
+
+  <app-kanban-column
+    title="✅ Completado"
+    [tasks]="doneTasks"
+    [connectedLists]="['todo-list', 'in-progress-list']"
+    cdkDropList
+    listId="done-list"
+    (taskDropped)="onTaskDropped($event)"
+    (editTask)="openEditDialog($event)"
+    (deleteTask)="deleteTask($event)"
+  >
+  </app-kanban-column>
+</div>
+}
