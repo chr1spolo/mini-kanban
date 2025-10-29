@@ -58,6 +58,7 @@ export class LoginComponent {
 
       this.authService.login(this.loginForm.value).subscribe({
         next: (response) => {
+          this.loading = false;
           this.snackBar.open('¡Bienvenido!', 'Cerrar', {
             duration: 3000,
             panelClass: 'snack-success',
@@ -66,14 +67,12 @@ export class LoginComponent {
         },
         error: (error) => {
           this.loading = false;
-          this.snackBar.open(
-            error.error?.error || 'Error al iniciar sesión',
-            'Cerrar',
-            {
-              duration: 5000,
-              panelClass: 'snack-error',
-            }
-          );
+          const errorMessage = error.error?.error || 'Error al iniciar sesión';
+
+          this.snackBar.open(errorMessage, 'Cerrar', {
+            duration: 5000,
+            panelClass: 'snack-error',
+          });
         },
       });
     }

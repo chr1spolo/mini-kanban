@@ -12,3 +12,5 @@ node_modules/
 /src/generated/prisma
 #ignoring database files
 /prisma/dev.db
+#ignorging test coverage directory
+/coverage

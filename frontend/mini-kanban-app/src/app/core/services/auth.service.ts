@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap } from 'rxjs';
+import { Observable, BehaviorSubject, tap, catchError, of } from 'rxjs';
 import {
   User,
   LoginRequest,
@@ -70,16 +70,21 @@ export class AuthService {
     const token = this.getToken();
 
     if (token) {
-      return this.http
-        .post(`${this.apiUrl}/logout`, {})
-        .pipe(tap(() => this.clearAuthData()));
+      return this.http.post(`${this.apiUrl}/logout`, {}).pipe(
+        tap(() => this.clearAuthData()),
+        catchError((error) => {
+          this.clearAuthData();
+          console.error(
+            'Error during logout, but clearing local data anyway',
+            error
+          );
+          return of({ message: 'Sesión cerrada localmente' });
+        })
+      );
     }
 
     this.clearAuthData();
-    return new Observable((observer) => {
-      observer.next({ message: 'Sesión cerrada' });
-      observer.complete();
-    });
+    return of({ message: 'Sesión cerrada' });
   }
 
   private clearAuthData(): void {
